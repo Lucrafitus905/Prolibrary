@@ -42,3 +42,17 @@ main article * {
     display: block;
     padding: 9px 0px;
 }
+main article a {
+    display: inline-block;
+    padding: 0;
+    text-decoration: underline;
+}
+pre {
+    margin: 6px 0;
+    background-color: var(--code-background);
+}
+code {
+    margin: 0px 16px;
+    overflow-x: auto;
+    border-radius: 4px;
+}

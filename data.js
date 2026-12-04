@@ -29,17 +29,51 @@ const data = {
             entry0: {
                 title: `Nodes`,
                 content: `
-                - Elementos básicos que constroem todos os objetos;<br>
-                - Desempenham um função específica;<br>
-                - Podem ser organizados em árvores para desempenhar funções mais complexas.
+                - Instâncias de classes pré-feitas da engine com comportamentos pré-definidos para auxiliar na criação;<br>
+                - Podem desempenhar todo tipo de função;<br>
+                - Podem ser organizados na árvores de nodes da <a href="#cenas">cena</a> para definir hierarquia e desempenharem funções mais complexas;<br>
+                - É possível criar novos do zero ou com base em nodes já existentes por meio das <a href="#classes">classes</a>.
                 `
             },
             entry1: {
                 title: `Cenas`,
-                content: 
-                `- Árvores de nodes ou nodes únicos salvos em forma de arquivo;<br>
+                content: `
+                - Árvores de nodes ou nodes únicos salvos em forma de arquivo;<br>
                 - Podem ser reutilizadas quantas vezes necessário em outras cenas, utilizando o botão de link acima da árvore de nodes da cena;<br>
-                - São capazes de representar objetos complexos dentro do jogo, e podem fazer parte de outros objetos (ex: jogador, inimigos, mapas, coletáveis, etc).`
+                - São capazes de representar objetos complexos dentro do jogo, e podem fazer parte de outros objetos (ex: jogador, inimigos, mapas, coletáveis, etc).
+                `
+            },
+            entry2: {
+                title: `Funções`,
+                content: 
+                `
+                - São pedaços de código reutilizáveis que podem ser chamados pelo nome que foram definidos.<br>
+                - Declaradas por:<br>
+<pre><code>func nome(args):
+    pass            #Onde o conteúdo da função fica (pass pula a execução, é necessário para uma função vazia não dar erro)
+
+nome(args)          #Chamando a função, executando o seu código. Pode ser chamada quantas vezes o necessário
+</code></pre>
+                `
+            },
+            entry3: {
+                title: `Classes`,
+                content: 
+                `
+                - Definem e estruturam o comportamento de objetos, podendo conter inúmeras <a href="#funções">funções</a>, chamadas métodos e variáveis, chamadas atributos;<br>
+                - Todo script que extende um node, que é uma instância de classe, por padrão, é uma classe filha da mesma;<br>
+                - A partir da classe, podem se criar objetos próprios (instâncias) que podem ser passados como valor e tipo de variáveis e serem adicionados na árvore de nodes como nodes;<br>
+                - Podem ser classes filhas de outras classes, permitindo herdar todas as funções, variáveis e propriedades da classe pai;<br>
+                - São declaradas do seguinte modo:<br>
+<pre><code>extends NomeDaClasseOuNode       #se desejar declarar uma classe pai
+class_name NomeDaClasse          #como a classe/seu node será chamado
+
+var x:int = 0                    #exemplo de variável/atributo
+
+func NomeDaFuncao(args):         #Exemplo de função/método da classe
+    pass
+</code></pre>
+                `
             }
         }
     },
