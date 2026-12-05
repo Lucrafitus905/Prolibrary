@@ -14,6 +14,7 @@
     --border-purple: #3a1f458f;
     --weak-border-purple: #3a1f454f;
     --light-bluish-gray: #5f549a;
+    --highlight-blue: #6f64Ba;
     --highlight-purple: #423456;
     --weak-purple: #4f345a;
     --text-white: #efefff;
@@ -24,12 +25,15 @@
     --list-background-2: #46434f;
     --list-marker-1: #2e1b2f;
     --list-marker-2: #2c2e2f;
-    --main-background: #0a060f;
+    --main-background: url('images/background.png');
+    --shadow: #05050577;
 }
 
 body {
     font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-color: var(--main-background);
+    background-image: var(--main-background);
+    background-repeat: no-repeat;
+    background-attachment: fixed;
     min-height: 100vh;
     min-width: 192px;
     font-size: 18px;
@@ -46,7 +50,7 @@ header {
 
 nav {
     background-image: linear-gradient(120deg, var(--weak-purple), var(--light-bluish-gray));
-    padding: 12px;
+    padding: 6px 12px;
     border-bottom: 4px solid var(--border-purple);
     white-space: nowrap;
     display: flex;
@@ -54,6 +58,11 @@ nav {
     scrollbar-width: none;
     gap: 5px;
     -webkit-overflow-scrolling: touch;
+}
+nav a {
+    padding: 4px 8px;
+    box-shadow: 1px 1px 2px 1px var(--shadow);
+    transition: 0.1s;
 }
 
 /* Links */
@@ -77,6 +86,10 @@ a:active {
 nav span:not(:last-child)::after {
     color: var(--text-white);
     content: " \25C6";
+}
+nav a:hover {
+    text-decoration: none;
+    background-color: var(--highlight-blue);
 }
 
 /* Conteúdo principal */
