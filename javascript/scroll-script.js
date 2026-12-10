@@ -14,7 +14,6 @@ const dropdowns = document.querySelectorAll('.dropdown')
 dropdowns.forEach(drop => {
     const btn = drop.querySelector('#content-btn')
     const options = drop.querySelector('.dropdown-options')
-    let block = false
 
     const updatePos = () => {
         const rect = btn.getBoundingClientRect();
@@ -23,30 +22,19 @@ dropdowns.forEach(drop => {
         options.style.minWidth = `${rect.width}px`
     }
 
-    drop.addEventListener('click', () => {
+    drop.addEventListener('mouseenter', () => {
+        updatePos();
+        drop.classList.add('ativo');
+    })
+    
+    drop.addEventListener('mouseleave', () => {
+        updatePos();
+        drop.classList.remove('ativo');
+    })
+    
+    drop.addEventListener('pointerup', () => {
         updatePos();
         drop.classList.toggle('ativo');
-    })
-
-    // drop.addEventListener('pointerleave', () => {
-    //     updatePos();
-    //     drop.classList.remove('ativo');
-    //     block = false
-    // })
-
-    btn.addEventListener('click', () => {
-        block = true
-        drop.classList.remove('ativo')
-        options.style.pointerEvents = 'none';
-
-        const unlock = () => {
-            block = false
-            options.style.pointerEvents = '';
-        }
-
-        setTimeout(() => {
-            window.addEventListener('pointermove', unlock, { once: true });
-        }, 10)
     })
 
     nav.addEventListener('scroll', () => {
@@ -54,8 +42,6 @@ dropdowns.forEach(drop => {
     })
 
     document.addEventListener('scroll', () => {
-        if (drop.classList.contains('ativo')) {
-            drop.classList.remove('ativo')
-        }
+        updatePos()
     })
 })

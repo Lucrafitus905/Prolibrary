@@ -13,7 +13,7 @@ contentList.forEach((content, index) => {
     // `;
     navTagContent += `
     <div class="dropdown">
-    <a href="#${content.pageID.toLowerCase()}" id="content-btn">${content.title}</a>
+    <span id="content-btn" style="display: block"><a>${content.title}</a></span>
     <div class="dropdown-options">
     <a href="#${content.pageID.toLowerCase()}" id="content-btn">Ir até ${content.title}</a>
     <a href="content.html?content=${content.pageID.toLowerCase()}" id="content-btn">Documentação</a>`
