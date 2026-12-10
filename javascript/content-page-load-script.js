@@ -35,7 +35,7 @@ if (pageContent) {
 
     itemsContent.forEach((content, index) => {
         htmlContent += `
-            <span><a href="#${content.title.toLowerCase().replaceAll(' ', '-')}">${content.title}</a></span>
+            <a href="#${content.title.toLowerCase().replaceAll(' ', '-')}">${content.title}</a><span></span>
             `
     });
     htmlContent += `

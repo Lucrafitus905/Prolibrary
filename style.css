@@ -96,12 +96,43 @@ a:active {
     transform: scale(0.925);
 }
 nav span:not(:last-child)::after {
+    display: inline-flex;
+    align-items: center;
+    height: 100%;
     color: var(--text-white);
     content: " \25C6";
 }
 nav a:hover {
     text-decoration: none;
     background-color: var(--highlight-blue);
+}
+.dropdown {
+    position: relative;
+}
+.dropdown-options {
+    padding: 1px;
+    min-width: 100%;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    transform-origin: top left;
+    transform: scale(0);
+    transition: transform 0.1s ease-in-out;
+    box-shadow: 3px 3px 5px 1px var(--shadow);
+}
+.dropdown-options a {
+    min-width: 100%;
+    margin-top: 2px;
+    border-left: 3px solid var(--border-purple);
+    border-bottom: 2px solid var(--weak-border-purple);
+    background-color: var(--list-background-1);
+    display: block;
+}
+.dropdown-options a:nth-child(even) {
+    background-color: var(--list-background-2);
+}
+.dropdown.ativo .dropdown-options {
+    transform: scale(1);
 }
 
 /* Conteúdo principal */

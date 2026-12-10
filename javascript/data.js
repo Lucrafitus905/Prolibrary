@@ -39,15 +39,15 @@ const data = {
                 content: `
                 Usar o #:<br>
 
-<pre><code>#Título H1
+<pre><code># Título H1
 
-##Título H2
+## Título H2
 
-###Título H3
+### Título H3
 
-####Título H4
+#### Título H4
 
-#####Título H5
+##### Título H5
 </code></pre>
                 `
             },
