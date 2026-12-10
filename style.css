@@ -93,7 +93,7 @@ a:hover {
     cursor: pointer;
 }
 a:active {
-    transform: scale(0.9);
+    transform: scale(0.925);
 }
 nav span:not(:last-child)::after {
     color: var(--text-white);

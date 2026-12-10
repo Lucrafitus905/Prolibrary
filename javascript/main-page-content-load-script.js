@@ -8,7 +8,7 @@ const contentList = Object.values(data);
 contentList.forEach((content, index) => {
     const contentDetails = Object.values(content.content);
     navTag.innerHTML += `
-    <span><a href="content.html?content=${content.pageID.toLowerCase()}">${content.title}</a></span>
+    <span><a href="#${content.pageID.toLowerCase()}">${content.title}</a></span>
     `;
 
     mainTagContent += `
