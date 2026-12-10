@@ -68,10 +68,10 @@ if (pageContent) {
         <div>
             <section>
                 <h2>Erro 404! Página não encontrada.</h2>
-                <img src="images/placeholder.png" alt="placeholder" style="display: block; margin: 1.5rem auto; width: 30vw"></img>
                 <article>
                     Parece que você encontrou um final.
                 </article>
+                <img src="images/placeholder.png" alt="placeholder" style="display: block; margin: 0.5rem auto; width: 28vw"></img>
             </section>
         </div>
     </main>
