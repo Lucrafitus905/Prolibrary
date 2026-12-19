@@ -179,6 +179,11 @@ section h2, aside h2 {
     background-color: var(--section-background);
     color: var(--text-white);
     border-left: 5px solid var(--highlight-purple);
+    transition: 0.15s;
+}
+section h2:has(a:hover), aside:has(a:hover) {
+    padding-left: 9px;
+    border-left: 10px solid var(--highlight-purple);
 }
 /* Listas */
 ul {
@@ -186,11 +191,17 @@ ul {
     color: var(--list-marker-1);
 }
 ul li {
+    position: relative;
     padding: 8px 6px;
     background-color: var(--list-background-1);
     border-left: 5px solid var(--border-purple);
     border-bottom: 4px solid var(--weak-border-purple);
     margin-bottom: 2px;
+    transition: 0.15s;
+}
+ul li:has(a:hover) {
+    padding-left: 9px;
+    border-left: 7px solid var(--border-purple);
 }
 ul li:nth-child(even) {
     background-color: var(--list-background-2);
