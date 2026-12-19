@@ -191,7 +191,6 @@ ul {
     color: var(--list-marker-1);
 }
 ul li {
-    position: relative;
     padding: 8px 6px;
     background-color: var(--list-background-1);
     border-left: 5px solid var(--border-purple);
