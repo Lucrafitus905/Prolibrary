@@ -10,20 +10,28 @@
 
 :root {
     --black: #2a2a2a;
+    --background-purple: #6f3f8f1f;
     --dark-purple: #6f3f8f;
+    --highlight-border-purple: #4a2f559f;
     --border-purple: #3a1f458f;
     --weak-border-purple: #3a1f454f;
+    --nav-highlight: #6f545a85;
     --light-bluish-gray: #5f549a;
     --highlight-blue: #6f64Ba;
     --highlight-purple: #423456;
+    --bright-highlight-purple: #625476;
     --weak-purple: #4f345a;
     --text-white: #efefff;
     --dim-text-white: #efefffdd;
     --visited-link: #dfdfe8;
     --section-background: #28252f;
+    --section-background-highlight: #31252f;
+    --section-background-select: #38353f;
     --code-background: #2b1f35;
     --list-background-1: #463c4f;
     --list-background-2: #46434f;
+    --list-background-select-1: #564c5f;
+    --list-background-select-2: #56535f;
     --list-marker-1: #2e1b2f;
     --list-marker-2: #2c2e2f;
     --main-background: url('images/background.png');
@@ -75,6 +83,9 @@ nav a {
     padding: 4px 8px;
     box-shadow: 1px 1px 2px 1px var(--shadow);
     transition: 0.1s;
+}
+.highlight {
+    background-color: var(--nav-highlight);
 }
 
 /* Links */
@@ -151,6 +162,9 @@ nav a:hover {
 .dropdown.ativo .dropdown-options {
     transform: scale(1);
 }
+.dropdown-right-align {
+    transform-origin: top right;
+}
 
 /* Conteúdo principal */
 
@@ -168,10 +182,16 @@ main a {
 }
 main aside {
     flex: 4;
-    padding: 12px 12px 0px 12px;
+    margin: 12px 12px 0px 12px;
 }
 main section {
-    padding: 12px 12px 0px 12px;
+    background-color: var(--background-purple);
+    border-radius: 12px;
+    margin: 12px 12px 0px 12px;
+}
+section ul {
+    margin: 0px 12px;
+    padding-bottom: 6px;
 }
 section h2, aside h2 {
     padding: 6px 6px 6px 10px;
@@ -179,30 +199,70 @@ section h2, aside h2 {
     background-color: var(--section-background);
     color: var(--text-white);
     border-left: 5px solid var(--highlight-purple);
+    border-right: 4px solid var(--highlight-border-purple);
     transition: 0.15s;
 }
-section h2:has(a:hover), aside:has(a:hover) {
+section h2 {
+    background-color: var(--section-background-highlight);
+}
+section h3, aside h3 {
+    padding: 6px 6px 6px 10px;
+    margin-bottom: 6px;
+    background-color: var(--section-background);
+    color: var(--text-white);
+    border-left: 4px solid var(--highlight-purple);
+    border-right: 3px solid var(--highlight-border-purple);
+    transition: 0.15s;
+}
+section h2:has(a:hover) {
     padding-left: 9px;
-    border-left: 10px solid var(--highlight-purple);
+    border-left: 10px solid var(--bright-highlight-purple);
+    background-color: var(--section-background-select);
 }
+section h3:has(a:hover) {
+    padding-left: 9px;
+    border-left: 8px solid var(--bright-highlight-purple);
+    background-color: var(--section-background-select);
+}
+
 /* Listas */
-ul {
-    list-style: inside symbols(cyclic "\25BA");
-    color: var(--list-marker-1);
+aside ul {
+    list-style: none;
 }
-ul li {
+aside li {
     padding: 8px 6px;
     background-color: var(--list-background-1);
     border-left: 5px solid var(--border-purple);
+    border-right: 3px solid var(--border-purple);
     border-bottom: 4px solid var(--weak-border-purple);
     margin-bottom: 2px;
     transition: 0.15s;
 }
-ul li:has(a:hover) {
-    padding-left: 9px;
-    border-left: 7px solid var(--border-purple);
+.subject-list {
+    list-style: none;
 }
-ul li:nth-child(even) {
+.content-list {
+    list-style: none;
+    margin: 0px 3px 6px 6px;
+}
+.content-list li {
+    padding: 8px 6px;
+    background-color: var(--list-background-1);
+    border-left: 5px solid var(--border-purple);
+    border-right: 3px solid var(--border-purple);
+    border-bottom: 4px solid var(--weak-border-purple);
+    margin-bottom: 2px;
+    transition: 0.15s;
+}
+.content-list li:has(a:hover), aside li:has(a:hover) {
+    padding-left: 9px;
+    border-left: 7px solid var(--bright-highlight-purple);
+    background-color: var(--list-background-select-1);
+}
+.content-list li:nth-child(even):has(a:hover), aside li:nth-child(even):has(a:hover) {
+    background-color: var(--list-background-select-2);
+}
+.content-list li:nth-child(even), aside li:nth-child(even) {
     background-color: var(--list-background-2);
     color: var(--list-marker-2);
 }
@@ -221,10 +281,7 @@ body {
         flex-direction: row;
     }
     main aside  {
-        padding: 12px 12px 0px 3px;
-    }
-    main section {
-        padding: 12px 3px 0px 12px;
+        margin: 12px 12px 0px 3px;
     }
 }
 @media (min-width: 450px) and (orientation: landscape) and (pointer: coarse){
@@ -235,10 +292,10 @@ body {
         flex-direction: row;
     }
     main aside  {
-        padding: 12px 12px 0px 3px;
+        margin: 12px 12px 0px 3px;
     }
     main section {
-        padding: 12px 3px 0px 12px;
+        margin: 12px 3px 0px 12px;
     }
 }
 /*

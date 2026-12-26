@@ -2,6 +2,9 @@
 
 const nav = document.querySelector('nav');
 
+let pointerX = 0
+let pointerY = 0
+
 nav.addEventListener('wheel', (e) => {
     if (nav.scrollWidth > nav.clientWidth) {
         e.preventDefault();
@@ -9,39 +12,46 @@ nav.addEventListener('wheel', (e) => {
     }
 }, {passive: false});
 
-const dropdowns = document.querySelectorAll('.dropdown')
+document.addEventListener('pointermove', (event) => {
+    pointerX = event.clientX
+    pointerY = event.clientY
+})
 
-dropdowns.forEach(drop => {
-    const btn = drop.querySelector('#content-btn')
-    const options = drop.querySelector('.dropdown-options')
+document.addEventListener('dataLoaded', () => {
+    const dropdowns = document.querySelectorAll('.dropdown')
 
-    const updatePos = () => {
-        const rect = btn.getBoundingClientRect();
-        options.style.top = `${rect.bottom}px`
-        options.style.left = `${rect.left}px`
-        options.style.minWidth = `${rect.width}px`
-    }
+    dropdowns.forEach(drop => {
+        const btn = drop.querySelector('#content-btn')
+        const options = drop.querySelector('.dropdown-options')
 
-    drop.addEventListener('mouseenter', () => {
-        updatePos();
-        drop.classList.add('ativo');
-    })
-    
-    drop.addEventListener('mouseleave', () => {
-        updatePos();
-        drop.classList.remove('ativo');
-    })
-    
-    drop.addEventListener('pointerup', () => {
-        updatePos();
-        drop.classList.toggle('ativo');
-    })
+        const updatePos = () => {
+            const rect = btn.getBoundingClientRect();
+            options.style.top = `${rect.bottom}px`
+            options.style.left = `${rect.left}px`
+            options.style.minWidth = `${rect.width}px`
+        }
 
-    nav.addEventListener('scroll', () => {
-        updatePos()
-    })
+        drop.addEventListener('mouseenter', () => {
+            updatePos();
+            drop.classList.add('ativo');
+        })
+        
+        drop.addEventListener('mouseleave', () => {
+            updatePos();
+            drop.classList.remove('ativo');
+        })
+        
+        drop.addEventListener('pointerup', () => {
+            updatePos();
+            drop.classList.toggle('ativo');
+        })
 
-    document.addEventListener('scroll', () => {
-        updatePos()
+        nav.addEventListener('scroll', () => {
+            updatePos()
+        })
+
+        document.addEventListener('scroll', () => {
+            updatePos()
+        })
     })
 })

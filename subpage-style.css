@@ -22,15 +22,23 @@ header a:hover {
 }
 
 main div {
-    margin-right: 12px;
+    max-width: 100%;
+}
+section h2 {
+    background-color: var(--section-background);
+}
+section h2 {
+    background-color: var(--section-background);
 }
 main section {
-    padding-right: 3px;
+    background-color: transparent;
+    border-radius: 0px;
 }
 main article {
     color: var(--text-white);
     background-color: var(--list-background-2);
     padding: 6px 12px 6px 12px;
+    margin: 0px;
     border-left: 5px solid var(--border-purple);
     border-bottom: 4px solid var(--weak-border-purple);
 }
@@ -51,4 +59,9 @@ code {
     margin: 0px 16px;
     overflow-x: auto;
     border-radius: 4px;
+}
+@media (min-width: 450px) and (orientation: landscape) and (pointer: coarse){
+    main section {
+        margin: 12px 12px 0px 12px;
+    }
 }
