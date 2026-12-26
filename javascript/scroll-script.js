@@ -2,20 +2,12 @@
 
 const nav = document.querySelector('nav');
 
-let pointerX = 0
-let pointerY = 0
-
 nav.addEventListener('wheel', (e) => {
     if (nav.scrollWidth > nav.clientWidth) {
         e.preventDefault();
         nav.scrollLeft += e.deltaY;
     }
 }, {passive: false});
-
-document.addEventListener('pointermove', (event) => {
-    pointerX = event.clientX
-    pointerY = event.clientY
-})
 
 document.addEventListener('dataLoaded', () => {
     const dropdowns = document.querySelectorAll('.dropdown')
@@ -27,8 +19,17 @@ document.addEventListener('dataLoaded', () => {
         const updatePos = () => {
             const rect = btn.getBoundingClientRect();
             options.style.top = `${rect.bottom}px`
-            options.style.left = `${rect.left}px`
             options.style.minWidth = `${rect.width}px`
+            if (rect.left + options.offsetWidth > document.documentElement.clientWidth - 4) {
+                options.style.left = `${document.documentElement.clientWidth - options.offsetWidth - 4}px`;
+                options.style.transformOrigin = 'top right';
+            } else if (rect.left < 0) {
+                options.style.left = `4px`;
+                options.style.transformOrigin = 'top left';
+            } else {
+                options.style.left = `${rect.left}px`;
+                options.style.transformOrigin = 'top left';
+            }
         }
 
         drop.addEventListener('mouseenter', () => {

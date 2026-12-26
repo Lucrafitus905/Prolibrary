@@ -162,9 +162,6 @@ nav a:hover {
 .dropdown.ativo .dropdown-options {
     transform: scale(1);
 }
-.dropdown-right-align {
-    transform-origin: top right;
-}
 
 /* Conteúdo principal */
 

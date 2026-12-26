@@ -37,21 +37,21 @@ async function loadData() {
             <div class="dropdown">
             <span id="content-btn" style="display: block"><a class="highlight">${subjectTitle}</a></span>
             <div class="dropdown-options">
-            <a href="#${subjectTitle.toLowerCase().replaceAll(' ', '-').replaceAll('#', '-sharp')}" id="content-btn">Ir até ${subjectTitle}</a>
-            <a href="content.html?content=${subjectTitle.toLowerCase().replaceAll(' ', '-').replaceAll('#', '-sharp')}" id="content-btn">Documentação</a>
+            <a href="#${subjectTitle.toLowerCase().replaceAll(' ', '-').replaceAll('#', '-sharp').normalize("NFD").replace(/[\u0300-\u036f]/g, "")}" id="content-btn">Ir até ${subjectTitle}</a>
+            <a href="content.html?content=${subjectTitle.toLowerCase().replaceAll(' ', '-').replaceAll('#', '-sharp').normalize("NFD").replace(/[\u0300-\u036f]/g, "")}" id="content-btn">Documentação</a>
         `
         
         // Cabeçalho do Tópico
-        mainTagContent += `<h2 id="${subjectTitle.toLowerCase().replaceAll(' ', '-').replaceAll('#', '-sharp')}"><a href="content.html?content=${subjectTitle.toLowerCase().replaceAll(' ', '-').replaceAll('#', '-sharp')}">${subjectTitle}</a></h2><ul class="content-list">`
+        mainTagContent += `<h2 id="${subjectTitle.toLowerCase().replaceAll(' ', '-').replaceAll('#', '-sharp').normalize("NFD").replace(/[\u0300-\u036f]/g, "")}"><a href="content.html?content=${subjectTitle.toLowerCase().replaceAll(' ', '-').replaceAll('#', '-sharp').normalize("NFD").replace(/[\u0300-\u036f]/g, "")}">${subjectTitle}</a></h2><ul class="content-list">`
         
         //Botões do nav e assuntos do Tópico
         for (const [subTitle, subValue] of Object.entries(subjectContents)) {
             console.log(subTitle, subValue)
             navTagContent += `
-            <a href="content.html?content=${subjectTitle.toLowerCase().replaceAll(' ', '-').replaceAll('#', '-sharp')}#${subTitle.toLowerCase().replaceAll(' ', '-').replaceAll('#', '-sharp')}">${subTitle}</a>
+            <a href="content.html?content=${subjectTitle.toLowerCase().replaceAll(' ', '-').replaceAll('#', '-sharp').normalize("NFD").replace(/[\u0300-\u036f]/g, "")}#${subTitle.toLowerCase().replaceAll(' ', '-').replaceAll('#', '-sharp').normalize("NFD").replace(/[\u0300-\u036f]/g, "")}">${subTitle}</a>
             `
             mainTagContent += `
-            <li><a href="content.html?content=${subjectTitle.toLowerCase().replaceAll(' ', '-').replaceAll('#', '-sharp')}#${subTitle.toLowerCase().replaceAll(' ', '-').replaceAll('#', '-sharp')}">${subTitle}</a></li>
+            <li><a href="content.html?content=${subjectTitle.toLowerCase().replaceAll(' ', '-').replaceAll('#', '-sharp').normalize("NFD").replace(/[\u0300-\u036f]/g, "")}#${subTitle.toLowerCase().replaceAll(' ', '-').replaceAll('#', '-sharp').normalize("NFD").replace(/[\u0300-\u036f]/g, "")}">${subTitle}</a></li>
             `
         }
         // Fechamento do nav e do conteúdo do tópico principal
@@ -70,20 +70,20 @@ async function loadData() {
             console.log(`${entryTitle} Contents: `)
 
             // Caminho do subtópico
-            contentPath = `${subjectTitle.toLowerCase().replaceAll(' ', '-').replaceAll('#', '-sharp')}/${entryTitle.toLowerCase().replaceAll(' ', '-').replaceAll('#', '-sharp')}`
+            contentPath = `${subjectTitle.toLowerCase().replaceAll(' ', '-').replaceAll('#', '-sharp').normalize("NFD").replace(/[\u0300-\u036f]/g, "")}/${entryTitle.toLowerCase().replaceAll(' ', '-').replaceAll('#', '-sharp').normalize("NFD").replace(/[\u0300-\u036f]/g, "")}`
 
             // Botão no nav para o Subtópico
             navTagContent += `
             <div class="dropdown">
             <span id="content-btn" style="display: block"><a>${entryTitle}</a></span>
             <div class="dropdown-options">
-            <a href="#${entryTitle.toLowerCase().replaceAll(' ', '-').replaceAll('#', '-sharp')}" id="content-btn">Ir até ${entryTitle}</a>
+            <a href="#${entryTitle.toLowerCase().replaceAll(' ', '-').replaceAll('#', '-sharp').normalize("NFD").replace(/[\u0300-\u036f]/g, "")}" id="content-btn">Ir até ${entryTitle}</a>
             <a href="content.html?content=${contentPath}" id="content-btn">Documentação</a>
             `
 
             // Cabeçalho do Subtópico
             mainTagContent += `
-            <li id=${entryTitle.toLowerCase().replaceAll(' ', '-').replaceAll('#', '-sharp')}><h3><a href="content.html?content=${contentPath}">${entryTitle}</a></h3></li><ul class="content-list">
+            <li id=${entryTitle.toLowerCase().replaceAll(' ', '-').replaceAll('#', '-sharp').normalize("NFD").replace(/[\u0300-\u036f]/g, "")}><h3><a href="content.html?content=${contentPath}">${entryTitle}</a></h3></li><ul class="content-list">
             `
 
             // Assuntos do Subtópico
@@ -91,10 +91,10 @@ async function loadData() {
                 console.log(contentTitle, contentValue)
                 // Adição dos botões no nav e na lista
                 navTagContent += `
-                <a href="content.html?content=${contentPath}#${contentTitle.toLowerCase().replaceAll(' ', '-').replaceAll('#', '-sharp')}">${contentTitle}</a>
+                <a href="content.html?content=${contentPath}#${contentTitle.toLowerCase().replaceAll(' ', '-').replaceAll('#', '-sharp').normalize("NFD").replace(/[\u0300-\u036f]/g, "")}">${contentTitle}</a>
                 `
                 mainTagContent += `
-                <li><a href="content.html?content=${contentPath}#${contentTitle.toLowerCase().replaceAll(' ', '-').replaceAll('#', '-sharp')}">${contentTitle}</a></li>
+                <li><a href="content.html?content=${contentPath}#${contentTitle.toLowerCase().replaceAll(' ', '-').replaceAll('#', '-sharp').normalize("NFD").replace(/[\u0300-\u036f]/g, "")}">${contentTitle}</a></li>
                 `
             }
             // Fechamento dos subtópicos no nav e na lista
@@ -133,7 +133,7 @@ loadData()
     
 //     contentDetails.forEach((insideContent, index) => {
 //         navTagContent += `
-//         <a href="content.html?content=${content.pageID}#${insideContent.title.toLowerCase().replaceAll(' ', '-').replaceAll('#', '-sharp')}">${insideContent.title}</a>
+//         <a href="content.html?content=${content.pageID}#${insideContent.title.toLowerCase().replaceAll(' ', '-').replaceAll('#', '-sharp').normalize("NFD").replace(/[\u0300-\u036f]/g, "")}">${insideContent.title}</a>
 //         `
 //     });
 
@@ -151,7 +151,7 @@ loadData()
 //     `;
 //     contentDetails.forEach((insideContent, index) => {
 //         mainTagContent += `
-//         <li><a href="content.html?content=${content.pageID}#${insideContent.title.toLowerCase().replaceAll(' ', '-').replaceAll('#', '-sharp')}">${insideContent.title}</a></li>
+//         <li><a href="content.html?content=${content.pageID}#${insideContent.title.toLowerCase().replaceAll(' ', '-').replaceAll('#', '-sharp').normalize("NFD").replace(/[\u0300-\u036f]/g, "")}">${insideContent.title}</a></li>
 //         `
 //     });
 //     mainTagContent += `

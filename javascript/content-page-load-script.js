@@ -18,11 +18,11 @@ async function loadPage() {
     let subTopic = ''
     let subTopics = []
     for (const [topicTitle, topicInnerData] of Object.entries(data)) {
-        if (topicTitle.toLowerCase().replaceAll(' ', '-').replaceAll('#', '-sharp') === getContent[0]) {
+        if (topicTitle.toLowerCase().replaceAll(' ', '-').replaceAll('#', '-sharp').normalize("NFD").replace(/[\u0300-\u036f]/g, "") === getContent[0]) {
             topic = topicTitle
             for (const [subTopicTitle] of Object.entries(topicInnerData.Entries)) {
-                subTopics.push(subTopicTitle.toLowerCase().replaceAll(' ', '-').replaceAll('#', '-sharp'))
-                if (getContent.length > 1 && subTopicTitle.toLowerCase().replaceAll(' ', '-').replaceAll('#', '-sharp') === getContent[1]) {
+                subTopics.push(subTopicTitle.toLowerCase().replaceAll(' ', '-').replaceAll('#', '-sharp').normalize("NFD").replace(/[\u0300-\u036f]/g, ""))
+                if (getContent.length > 1 && subTopicTitle.toLowerCase().replaceAll(' ', '-').replaceAll('#', '-sharp').normalize("NFD").replace(/[\u0300-\u036f]/g, "") === getContent[1]) {
                     subTopic = subTopicTitle
                 }
             }
@@ -58,7 +58,7 @@ async function loadPage() {
 
         pageContents.forEach((content, index) => {
             htmlContent += `
-                <a href="#${content[0].toLowerCase().replaceAll(' ', '-').replaceAll('#', '-sharp')}">${content[0]}</a><span></span>
+                <a href="#${content[0].toLowerCase().replaceAll(' ', '-').replaceAll('#', '-sharp').normalize("NFD").replace(/[\u0300-\u036f]/g, "")}">${content[0]}</a><span></span>
                 `
         });
         htmlContent += `
@@ -69,7 +69,7 @@ async function loadPage() {
         pageContents.forEach((content, index) => {
             htmlContent += `
                 <section>
-                    <h2 id="${content[0].toLowerCase().replaceAll(' ', '-').replaceAll('#', '-sharp')}">${content[0]}</h2>
+                    <h2 id="${content[0].toLowerCase().replaceAll(' ', '-').replaceAll('#', '-sharp').normalize("NFD").replace(/[\u0300-\u036f]/g, "")}">${content[0]}</h2>
                     <article>
                         ${content[1]}
                     </article>  
@@ -111,7 +111,7 @@ async function loadPage() {
 
         pageContents.forEach((content, index) => {
             htmlContent += `
-                <a href="#${content[0].toLowerCase().replaceAll(' ', '-').replaceAll('#', '-sharp')}">${content[0]}</a><span></span>
+                <a href="#${content[0].toLowerCase().replaceAll(' ', '-').replaceAll('#', '-sharp').normalize("NFD").replace(/[\u0300-\u036f]/g, "")}">${content[0]}</a><span></span>
                 `
         });
         htmlContent += `
@@ -122,7 +122,7 @@ async function loadPage() {
         pageContents.forEach((content, index) => {
             htmlContent += `
                 <section>
-                    <h2 id="${content[0].toLowerCase().replaceAll(' ', '-').replaceAll('#', '-sharp')}">${content[0]}</h2>
+                    <h2 id="${content[0].toLowerCase().replaceAll(' ', '-').replaceAll('#', '-sharp').normalize("NFD").replace(/[\u0300-\u036f]/g, "")}">${content[0]}</h2>
                     <article>
                         ${content[1]}
                     </article>  
@@ -135,6 +135,13 @@ async function loadPage() {
         `;
         contentSpace.innerHTML = htmlContent;
         pageHeader.innerHTML = headerContent;
+        
+        if (window.location.hash) {
+            const target = document.querySelector(window.location.hash);
+            if (target) {
+                target.scrollIntoView()
+            }
+        }
     } else {
         pageHeader.innerHTML = `
         <h1>Página não encontrada!</h1>
@@ -157,74 +164,3 @@ async function loadPage() {
 }
 
 loadPage()
-
-// const pageContent = data[getContent];
-
-// if (pageContent) {
-//     document.title = 'Prolibrary - ' + pageContent.title;
-
-//     let headerContent = ``;
-
-//     headerContent += `<div>`;
-//     if (pageContent.img) {
-//         headerContent += `<img src="${pageContent.img}" alt="${pageContent.title + ' Logo'}"></img>`;
-//     } else {
-//         headerContent += `<img src="images/placeholder.png" alt="placeholder image"></img>`;
-//     };
-//     headerContent += `
-//             <h1>${pageContent.title}</h1>
-//         </div>
-//         <a href="index.html">Voltar</a>
-//     `;
-//     pageHeader.innerHTML = headerContent;
-
-//     const itemsContent = Object.values(pageContent.content);
-
-//     let htmlContent = ``;
-
-//     htmlContent += `<nav>`;
-
-//     itemsContent.forEach((content, index) => {
-//         htmlContent += `
-//             <a href="#${content.title.toLowerCase().replaceAll(' ', '-').replaceAll('#', '-sharp')}">${content.title}</a><span></span>
-//             `
-//     });
-//     htmlContent += `
-//     </nav>
-//     <main>
-//         <div>
-//     `;
-//     itemsContent.forEach((content, index) => {
-//         htmlContent += `
-//             <section>
-//                 <h2 id="${itemsContent[index].title.toLowerCase().replaceAll(' ', '-').replaceAll('#', '-sharp')}">${itemsContent[index].title}</h2>
-//                 <article>
-//                     ${itemsContent[index].content}
-//                 </article>  
-//             </section>
-//             `
-//     });
-//     htmlContent += `
-//     </div>
-//         </main>
-//     `;
-//     contentSpace.innerHTML = htmlContent;
-// } else {
-//     pageHeader.innerHTML = `
-//     <h1>Página não encontrada!</h1>
-//     <a href="index.html">Voltar</a>
-//     `;
-//     contentSpace.innerHTML = `
-//     <main>
-//         <div>
-//             <section>
-//                 <h2>Erro 404! Página não encontrada.</h2>
-//                 <article>
-//                     Parece que você encontrou um final.
-//                 </article>
-//                 <img src="images/placeholder.png" alt="placeholder" style="display: block; margin: 0.5rem auto; width: 28vw"></img>
-//             </section>
-//         </div>
-//     </main>
-//     `;
-// };
