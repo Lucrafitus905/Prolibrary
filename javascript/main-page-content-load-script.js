@@ -4,8 +4,6 @@ let navTagContent = ``;
 const mainTag = document.getElementById("main-content");
 let mainTagContent = ``;
 
-const contentList = Object.values(data);
-
 async function loadData() {
     const answer = await fetch("javascript/data.json")
     if (!answer.ok) throw new Error(`HTTP ${answer.status}`)
@@ -118,46 +116,3 @@ async function loadData() {
 }
 
 loadData()
-
-// contentList.forEach((content, index) => {
-//     const contentDetails = Object.values(content.content);
-//     // navTag.content += `
-//     // <a href="#${content.pageID.toLowerCase()}">${content.title}</a></span>
-//     // `;
-//     navTagContent += `
-//     <div class="dropdown">
-//     <span id="content-btn" style="display: block"><a>${content.title}</a></span>
-//     <div class="dropdown-options">
-//     <a href="#${content.pageID.toLowerCase()}" id="content-btn">Ir até ${content.title}</a>
-//     <a href="content.html?content=${content.pageID.toLowerCase()}" id="content-btn">Documentação</a>`
-    
-//     contentDetails.forEach((insideContent, index) => {
-//         navTagContent += `
-//         <a href="content.html?content=${content.pageID}#${insideContent.title.toLowerCase().replaceAll(' ', '-').replaceAll('#', '-sharp').normalize("NFD").replace(/[\u0300-\u036f]/g, "")}">${insideContent.title}</a>
-//         `
-//     });
-
-//     navTagContent += `
-//     </div>
-//     </div>
-//     <span>
-//     </span>
-//     `;
-
-//     mainTagContent += `
-//     <section id="${content.pageID.toLowerCase()}">
-//                 <h2><a href="content.html?content=${content.pageID}">${content.title}</a></h2>
-//                 <ul>
-//     `;
-//     contentDetails.forEach((insideContent, index) => {
-//         mainTagContent += `
-//         <li><a href="content.html?content=${content.pageID}#${insideContent.title.toLowerCase().replaceAll(' ', '-').replaceAll('#', '-sharp').normalize("NFD").replace(/[\u0300-\u036f]/g, "")}">${insideContent.title}</a></li>
-//         `
-//     });
-//     mainTagContent += `
-//         </ul>
-//             </section>
-//     `
-// });
-// mainTag.innerHTML = mainTagContent;
-// navTag.innerHTML = navTagContent;
