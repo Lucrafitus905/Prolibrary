@@ -110,9 +110,9 @@ async function loadData() {
     navTag.innerHTML = navTagContent
     
     // Sinal para ativar os eventListeners dos dropdowns apenas após o carregamento da página.
+    })
     const loadedSignal = new CustomEvent('dataLoaded', {detail: "Main page data as been loaded!"})
     document.dispatchEvent(loadedSignal)
-    })
 }
 
 loadData()

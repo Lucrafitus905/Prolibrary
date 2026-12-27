@@ -1,16 +1,26 @@
 // Scroll do nav
 
-const nav = document.querySelector('nav');
+// const nav = document.querySelector('nav');
 
-nav.addEventListener('wheel', (e) => {
-    if (nav.scrollWidth > nav.clientWidth) {
-        e.preventDefault();
-        nav.scrollLeft += e.deltaY;
-    }
-}, {passive: false});
+// nav.addEventListener('wheel', (e) => {
+//     if (nav.scrollWidth > nav.clientWidth) {
+//         e.preventDefault();
+//         nav.scrollLeft += e.deltaY;
+//     }
+// }, {passive: false});
 
 document.addEventListener('dataLoaded', () => {
     const dropdowns = document.querySelectorAll('.dropdown')
+
+    const nav = document.querySelector('nav');
+
+    nav.addEventListener('wheel', (e) => {
+        console.log("hehe")
+        if (nav.scrollWidth > nav.clientWidth) {
+            e.preventDefault();
+            nav.scrollLeft += e.deltaY;
+        }
+    }, {passive: false});
 
     dropdowns.forEach(drop => {
         const btn = drop.querySelector('#content-btn')

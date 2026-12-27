@@ -1,7 +1,12 @@
 //Carregamento dinâmico de página
 
 const paramUrl = new URLSearchParams(window.location.search);
-const getContent = paramUrl.get("content").split("/");
+let getContent = []
+if (paramUrl.get("content")){
+    getContent = paramUrl.get("content").split("/");
+} else {
+    getContent.push('nullpageerror905')
+}
 
 const pageHeader = document.getElementById("header")
 
@@ -34,7 +39,7 @@ async function loadPage() {
 
     let headerContent = ``;
 
-    if (topic && !getContent[1]) {
+    if (topic && !getContent[1] && getContent[0] !== 'nullpageerror905') {
         console.log(data[topic].Contents)
 
         const headerImg = data[topic].Img
@@ -82,7 +87,7 @@ async function loadPage() {
         `;
         contentSpace.innerHTML = htmlContent;
         pageHeader.innerHTML = headerContent;
-    } else if (topic && subTopics.includes(getContent[1])) {
+    } else if (topic && subTopics.includes(getContent[1]) && getContent[0] !== 'nullpageerror905') {
         console.log(data[topic].Entries[subTopic].Contents)
 
         console.log(data[topic].Entries[subTopic])
@@ -142,6 +147,24 @@ async function loadPage() {
                 target.scrollIntoView()
             }
         }
+    } else if (getContent[0] === 'nullpageerror905') {
+        pageHeader.innerHTML = `
+        <h1>Apenas um Wainu aqui.</h1>
+        <a href="index.html">Voltar</a>
+        `
+        contentSpace.innerHTML = `
+        <main>
+            <div>
+                <section>
+                    <h2>Erro 204! Não há página.</h2>
+                    <article>
+                        Parece que você deve procurar um começo.
+                    </article>
+                    <img src="images/placeholder.png" alt="placeholder" style="display: block; margin: 0.5rem auto; width: 28vw"></img>
+                </section>
+            </div>
+        </main>
+        `
     } else {
         pageHeader.innerHTML = `
         <h1>Página não encontrada!</h1>
@@ -161,6 +184,8 @@ async function loadPage() {
         </main>
         `
     }
+    const loadedSignal = new CustomEvent('dataLoaded', {detail: "Main page data as been loaded!"})
+    document.dispatchEvent(loadedSignal)
 }
 
 loadPage()
