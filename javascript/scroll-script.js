@@ -9,14 +9,19 @@
 //     }
 // }, {passive: false});
 
+let pointerY = 0
+
+document.addEventListener('pointermove', (e) => {
+    pointerY = e.y
+})
+
 document.addEventListener('dataLoaded', () => {
     const dropdowns = document.querySelectorAll('.dropdown')
 
     const nav = document.querySelector('nav');
 
     nav.addEventListener('wheel', (e) => {
-        console.log("hehe")
-        if (nav.scrollWidth > nav.clientWidth) {
+        if (nav.scrollWidth > nav.clientWidth && pointerY < nav.getBoundingClientRect().bottom - 4) {
             e.preventDefault();
             nav.scrollLeft += e.deltaY;
         }
